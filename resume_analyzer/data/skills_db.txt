@@ -1,0 +1,12 @@
+python
+java
+c++
+machine learning
+deep learning
+data analysis
+sql
+flask
+pandas
+numpy
+tensorflow
+pytorch

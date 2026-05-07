@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <style>
+        /* General Layout & Typography */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 40px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Form Container */
+        .upload-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px dashed #404998;
+            width: 100%;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        /* Buttons */
+        button {
+            background-color: #404998;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #31387a;
+        }
+
+        /* Table Design */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #404998;
+            color: white;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f1f4ff;
+        }
+
+        /* Analysis Content */
+        .score-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            background: #e8f5e9;
+            color: #27ae60;
+        }
+
+        .skill-group h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin: 10px 0 5px 0;
+        }
+
+        .skill-list {
+            padding-left: 18px;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .breakdown-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .breakdown-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .status-tag {
+            font-weight: bold;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .status-yes { color: #27ae60; background: #e8f5e9; }
+        .status-no { color: #e74c3c; background: #ffebee; }
+
+        .suggestions {
+            margin-top: 10px;
+            font-size: 12px;
+            font-style: italic;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Resume Analyzer</h2>
+
+        <div class="upload-card">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="resume">Upload Resumes (PDF):</label>
+                    <input type="file" name="resume" multiple required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jd">Job Description:</label>
+                    <textarea name="jd" rows="8" placeholder="Paste the job requirements here..."></textarea>
+                </div>
+
+                <button type="submit">Analyze Resumes</button>
+            </form>
+        </div>
+
+        {% if results %}
+        <h2>Candidate Summary Table</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidate/File</th>
+                        <th>Score</th>
+                        <th>Skill Analysis</th>
+                        <th>Score Breakdown</th>
+                        <th>Shortlist</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>
+                            <strong>{{ result.filename }}</strong>
+                        </td>
+                        <td>
+                            <span class="score-pill">{{ result.resume_score }}/100</span>
+                        </td>
+                        <td>
+                            <div class="skill-group">
+                                <h4>Matched Skills</h4>
+                                <ul class="skill-list">
+                                    {% for skill in result.matched_skills %}
+                                        <li>{{ skill }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="skill-group">
+                                <h4>Missing Skills</h4>
+                                <ul class="skill-list">
+                                    {% for skill in result.missing_skills %}
+                                        <li>{{ skill }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </td>
+                        <td>
+                            <ul class="breakdown-list">
+                                {% for factor, value in result.score_breakdown.items() %}
+                                    {% if factor != 'Shortlist' %}
+                                    <li><span>{{ factor }}:</span> <strong>{{ value }}{% if factor != 'Shortlist' %}%{% endif %}</strong></li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                            {% if result.ai_suggestions %}
+                            <div class="suggestions">
+                                <strong>AI Tip:</strong> {{ result.ai_suggestions }}
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% set shortlist = result.score_breakdown['Shortlist'] %}
+                            <span class="status-tag {{ 'status-yes' if shortlist == 'Yes' else 'status-no' }}">
+                                {{ shortlist }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

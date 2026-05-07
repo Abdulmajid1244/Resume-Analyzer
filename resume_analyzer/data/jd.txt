@@ -1,0 +1,45 @@
+Job Title: Software Developer (Python)
+
+Job Description:
+
+We are seeking a motivated Software Developer with strong problem-solving skills and experience in building scalable applications. The ideal candidate should have a solid foundation in Python programming and backend development.
+
+Key Responsibilities:
+
+Develop and maintain backend services and APIs
+
+Work with structured and unstructured data
+
+Collaborate with cross-functional teams
+
+Optimize application performance
+
+Write clean, maintainable, and efficient code
+
+Required Skills:
+
+Python
+
+SQL
+
+Flask
+
+Pandas
+
+REST APIs
+
+Data Structures
+
+Git
+
+Preferred Skills:
+
+Machine Learning
+
+Docker
+
+Cloud Platforms
+
+NumPy
+
+Problem Solving
